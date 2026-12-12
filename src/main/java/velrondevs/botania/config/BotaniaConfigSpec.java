@@ -58,6 +58,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue referencesEnabled;
 		public final ModConfigSpec.BooleanValue splashesEnabled;
 		public final ModConfigSpec.BooleanValue ambientMusicEnabled;
+		public final ModConfigSpec.BooleanValue showManaNumbers;
 
 		public Client(ModConfigSpec.Builder builder) {
 			builder.push("rendering");
@@ -125,6 +126,9 @@ public final class BotaniaConfigSpec {
 			ambientMusicEnabled = builder
 					.comment("Set this to true to add Botania's ambient music tracks to the in-game music rotation.")
 					.define("ambientMusic", false);
+			showManaNumbers = builder
+					.comment("Set this to false to hide the exact mana numbers in item tooltips (tablets, rings, Terra Shatterer...) and only show the mana bar.")
+					.define("showManaNumbers", true);
 		}
 
 		@Override
@@ -210,6 +214,11 @@ public final class BotaniaConfigSpec {
 		@Override
 		public boolean ambientMusicEnabled() {
 			return safe(ambientMusicEnabled);
+		}
+
+		@Override
+		public boolean showManaNumbers() {
+			return safe(showManaNumbers);
 		}
 
 		@Override
