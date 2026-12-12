@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.5-1.21.1] 12/12/2026 19:21
+
+### Additions
+- New client option `showManaNumbers` in `botania-client.toml`: set it to `false` to hide the exact mana numbers in item tooltips (tablets, rings, Terra Shatterer and more) and keep only the mana bar.
+
+### Fixes
+-
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++13 −2
+
 ## 🚀 [3.0.4-1.21.1] 12/12/2026 17:32
 
 ### Additions

@@ -16,6 +16,7 @@ import org.joml.Matrix4f;
 import velrondevs.botania.api.mana.ManaBarTooltip;
 import velrondevs.botania.client.core.handler.ClientTickHandler;
 import velrondevs.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
+import velrondevs.botania.xplat.BotaniaConfig;
 
 public class ManaBarTooltipComponent implements ClientTooltipComponent {
 	private final float percentageFull;
@@ -29,7 +30,7 @@ public class ManaBarTooltipComponent implements ClientTooltipComponent {
 	public ManaBarTooltipComponent(ManaBarTooltip component) {
 		this.percentageFull = component.getPercentageFull();
 		this.pickLevel = component.getPickLevel();
-		this.manaText = component.getMaxMana() > 0 ? component.getMana() + "/" + component.getMaxMana() : null;
+		this.manaText = component.getMaxMana() > 0 && BotaniaConfig.client().showManaNumbers() ? component.getMana() + "/" + component.getMaxMana() : null;
 	}
 
 	@Nullable

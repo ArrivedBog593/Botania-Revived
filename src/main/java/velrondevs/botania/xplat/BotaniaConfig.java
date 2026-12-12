@@ -80,6 +80,7 @@ public class BotaniaConfig {
 		boolean referencesEnabled();
 		boolean splashesEnabled();
 		boolean ambientMusicEnabled();
+		boolean showManaNumbers();
 		boolean useShaders();
 	}
 
