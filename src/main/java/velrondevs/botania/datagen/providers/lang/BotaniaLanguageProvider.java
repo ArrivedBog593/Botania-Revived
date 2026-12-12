@@ -1819,9 +1819,9 @@ public final class BotaniaLanguageProvider implements DataProvider {
 		both("item.botania.terra_pick", "Terra Shatterer", "Destructor de Terra");
 		both("item.botania.gaia_terra_pick", "Gaia Shatterer", "Destructor de Gaia");
 		both("item.botania.terrasteel_shears", "Terrasteel Shears", "Tijeras de terracero");
-		both("item.botania.gaia_terra_sword", "Gaia Terra Blade", "Hoja de Terra de Gaia");
-		both("item.botania.gaia_terra_axe", "Gaia Terra Truncator", "Truncador de Terra de Gaia");
-		both("item.botania.gaia_terra_shears", "Gaia Terra Shears", "Tijeras de Terra de Gaia");
+		both("item.botania.gaia_terra_sword", "Gaia Blade", "Hoja de Gaia");
+		both("item.botania.gaia_terra_axe", "Gaia Truncator", "Truncador de Gaia");
+		both("item.botania.gaia_terra_shears", "Gaia Shears", "Tijeras de Gaia");
 		both("botania.page.gaiaTerraSword", "Two $(item)Gaia Spirit Ingots$(0) awaken the blade: it strikes harder and its beam passes through every foe on the way.", "Dos $(item)lingotes de espíritu de Gaia$(0) despiertan la hoja: golpea más fuerte y su rayo atraviesa a todos los enemigos.");
 		both("botania.page.gaiaTerraPick", "With Gaia spirit the shatterer mines one step wider than its rank, and much faster.", "Con espíritu de Gaia el destructor mina un nivel más ancho que su rango, y mucho más rápido.");
 		both("botania.page.gaiaTerraAxe", "With Gaia spirit the truncator reaches twice as far and fells twice as fast.", "Con espíritu de Gaia el truncador llega el doble de lejos y tala al doble de velocidad.");

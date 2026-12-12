@@ -547,7 +547,9 @@ public class ItemModelProvider implements DataProvider {
 			ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(TextureMapping.getItemTexture(i)), models::put);
 		});
 
-		for (Block block : new Block[] { BotaniaBlocks.shimmerwoodDoor, BotaniaBlocks.shimmerwoodSign, BotaniaBlocks.shimmerwoodHangingSign }) {
+		for (Block block : new Block[] { BotaniaBlocks.livingwoodDoor, BotaniaBlocks.livingwoodSign, BotaniaBlocks.livingwoodHangingSign,
+				BotaniaBlocks.dreamwoodDoor, BotaniaBlocks.dreamwoodSign, BotaniaBlocks.dreamwoodHangingSign,
+				BotaniaBlocks.shimmerwoodDoor, BotaniaBlocks.shimmerwoodSign, BotaniaBlocks.shimmerwoodHangingSign }) {
 			ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(block.asItem()), TextureMapping.layer0(TextureMapping.getItemTexture(block.asItem())), models::put);
 			itemBlocks.remove(block.asItem());
 		}

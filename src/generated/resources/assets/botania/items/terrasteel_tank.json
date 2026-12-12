@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "botania:item/terrasteel_tank",
+    "model": {
+      "type": "sophisticatedstorage:tank"
+    }
+  }
+}

@@ -1,5 +1,22 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.4-26.1.2] 12/12/2026 16:32
+
+### Additions
+-
+
+### Fixes
+- Fixed the missing textures of the new runes, Rune Pouch, Gaia and Terrasteel tools, Shimmerwood pieces, Livingwood and Dreamwood doors and signs, and the mana tanks. ([#24](https://github.com/Velron-Devs/Botania-Revived/issues/24))
+- Added the missing crafting recipes and drops of the mana tanks. ([#24](https://github.com/Velron-Devs/Botania-Revived/issues/24))
+- Entry titles no longer disappear in the Lexica Botania. ([#25](https://github.com/Velron-Devs/Botania-Revived/issues/25))
+- JEI now shows the recipes for Elementium, Terrasteel, Gaia and Alfsteel chests and barrels. ([#23](https://github.com/Velron-Devs/Botania-Revived/issues/23))
+
+### Changes
+- The Gaia tools are now called Gaia Blade, Gaia Truncator and Gaia Shears.
+
+### Lineas de codigo cambiadas
++1920 −11
+
 ## 🚀 [3.0.3-26.1.2] 10/12/2026 20:08
 
 ### Additions
