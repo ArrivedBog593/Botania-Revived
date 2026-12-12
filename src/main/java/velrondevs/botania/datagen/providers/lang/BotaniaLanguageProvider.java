@@ -1832,10 +1832,10 @@ public final class BotaniaLanguageProvider implements DataProvider {
 		both("item.botania.terra_pick", "Terra Shatterer", "Destructor de Terra");
 		both("item.botania.terra_sword", "Terra Blade", "Hoja de Terra");
 		both("item.botania.terrasteel_shears", "Terrasteel Shears", "Tijeras de terracero");
-		both("item.botania.gaia_terra_sword", "Gaia Terra Blade", "Hoja de Terra de Gaia");
+		both("item.botania.gaia_terra_sword", "Gaia Blade", "Hoja de Gaia");
 		both("item.botania.gaia_terra_pick", "Gaia Shatterer", "Destructor de Gaia");
-		both("item.botania.gaia_terra_axe", "Gaia Terra Truncator", "Truncador de Terra de Gaia");
-		both("item.botania.gaia_terra_shears", "Gaia Terra Shears", "Tijeras de Terra de Gaia");
+		both("item.botania.gaia_terra_axe", "Gaia Truncator", "Truncador de Gaia");
+		both("item.botania.gaia_terra_shears", "Gaia Shears", "Tijeras de Gaia");
 		both("botania.page.gaiaTerraSword", "Two $(item)Gaia Spirit Ingots$(0) awaken the blade: it strikes harder and its beam passes through every foe on the way.", "Dos $(item)lingotes de esp\u00edritu de Gaia$(0) despiertan la hoja: golpea m\u00e1s fuerte y su rayo atraviesa a todos los enemigos.");
 		both("botania.page.gaiaTerraPick", "With Gaia spirit the shatterer mines one step wider than its rank, and much faster.", "Con esp\u00edritu de Gaia el destructor mina un nivel m\u00e1s ancho que su rango, y mucho m\u00e1s r\u00e1pido.");
 		both("botania.page.gaiaTerraAxe", "With Gaia spirit the truncator reaches twice as far and fells twice as fast.", "Con esp\u00edritu de Gaia el truncador llega el doble de lejos y tala al doble de velocidad.");

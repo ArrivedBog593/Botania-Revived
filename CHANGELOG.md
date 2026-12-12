@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.4-1.21.1] 12/12/2026 17:32
+
+### Additions
+-
+
+### Fixes
+- JEI now shows the recipes for Elementium, Terrasteel, Gaia and Alfsteel chests and barrels. ([#23](https://github.com/Velron-Devs/Botania-Revived/issues/23))
+
+### Changes
+- The Gaia tools are now called Gaia Blade, Gaia Truncator and Gaia Shears.
+
+### Lineas de codigo cambiadas
++44 −10
+
 ## 🚀 [3.0.3-1.21.1] 10/12/2026 19:46
 
 ### Additions
