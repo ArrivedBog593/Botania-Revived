@@ -280,6 +280,9 @@ dependencies {
         runtimeOnly("software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}") { transitive = false }
     }
 
+    // iris
+    compileOnly("curse.maven:irisshaders-455508:${iris_file_id}") { transitive = false }
+
     compileOnly "curse.maven:sophisticated-core-${sophisticated_core_id}:${sophisticated_core_file_id}"
     compileOnly "curse.maven:sophisticated-storage-${sophisticated_storage_id}:${sophisticated_storage_file_id}"
     compileOnly "curse.maven:sophisticated-backpacks-${sophisticated_backpacks_id}:${sophisticated_backpacks_file_id}"

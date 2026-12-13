@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.6-1.21.1] 13/12/2026 16:22
+
+### Additions
+-
+
+### Fixes
+- Fixed Mana Pools looking empty when an Iris shader pack is enabled.
+
+### Changes
+- While a shader pack is active, Botania's other custom shader effects use standard rendering.
+
+### Lineas de codigo cambiadas
++32 −9
+
 ## 🚀 [3.0.5-1.21.1] 12/12/2026 19:21
 
 ### Additions

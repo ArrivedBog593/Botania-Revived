@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
 import velrondevs.botania.network.TriConsumer;
+import velrondevs.botania.integration.iris.IrisCompat;
 import velrondevs.botania.xplat.BotaniaConfig;
 
 import java.util.function.Consumer;
@@ -73,13 +74,17 @@ public class CoreShaders {
 		);
 	}
 
+	private static boolean customShadersAllowed() {
+		return BotaniaConfig.client().useShaders() && !IrisCompat.shaderPackInUse();
+	}
+
 	public static ShaderInstance starfield() {
 
 		return starfieldShaderInstance;
 	}
 
 	public static ShaderInstance doppleganger() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return doppleganger;
 		} else {
 			return GameRenderer.getRendertypeEntityTranslucentShader();
@@ -87,7 +92,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance manaPool() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return manaPool;
 		} else {
 			return GameRenderer.getPositionColorTexLightmapShader();
@@ -95,7 +100,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance terraPlate() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return terraPlate;
 		} else {
 			return GameRenderer.getPositionColorTexLightmapShader();
@@ -103,7 +108,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance enchanter() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return enchanter;
 		} else {
 			return GameRenderer.getPositionColorTexLightmapShader();
@@ -111,7 +116,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance pylon() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return pylon;
 		} else {
 			return GameRenderer.getRendertypeEntityTranslucentShader();
@@ -119,7 +124,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance halo() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return halo;
 		} else {
 			return GameRenderer.getPositionTexColorShader();
@@ -127,7 +132,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance filmGrainParticle() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return filmGrainParticle;
 		} else {
 			return GameRenderer.getParticleShader();
@@ -135,7 +140,7 @@ public class CoreShaders {
 	}
 
 	public static ShaderInstance dopplegangerBar() {
-		if (BotaniaConfig.client().useShaders()) {
+		if (customShadersAllowed()) {
 			return dopplegangerBar;
 		} else {
 			return GameRenderer.getPositionTexShader();
