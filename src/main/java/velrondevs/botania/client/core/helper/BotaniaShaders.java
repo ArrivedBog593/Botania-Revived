@@ -16,6 +16,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
 import velrondevs.botania.api.BotaniaAPI;
+import velrondevs.botania.integration.iris.IrisCompat;
 import velrondevs.botania.xplat.BotaniaConfig;
 
 import java.util.Map;
@@ -98,7 +99,7 @@ public final class BotaniaShaders {
 
 	public static boolean usable(RenderPipeline pipeline) {
 		try {
-			if (!BotaniaConfig.client().useShaders()) {
+			if (!BotaniaConfig.client().useShaders() || IrisCompat.shaderPackInUse()) {
 				return false;
 			}
 			boolean valid = RenderSystem.getDevice().precompilePipeline(pipeline).isValid();

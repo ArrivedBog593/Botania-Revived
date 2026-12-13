@@ -67,6 +67,7 @@ import velrondevs.botania.registry.BotaniaBlockEntities;
 import velrondevs.botania.registry.BotaniaEntities;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
 import velrondevs.botania.registry.BotaniaItems;
+import velrondevs.botania.integration.iris.IrisCompat;
 import velrondevs.botania.xplat.ClientXplatAbstractions;
 
 import vazkii.patchouli.api.BookDrawScreenEvent;
@@ -330,6 +331,7 @@ public class BotaniaClient {
 	@SubscribeEvent
 	public static void registerPipelines(RegisterRenderPipelinesEvent evt) {
 		CoreShaders.init(evt::registerPipeline);
+		IrisCompat.assignPipelines(CoreShaders.TEXTURED_LIGHTMAP, CoreShaders.TEXTURED_COLOR, CoreShaders.TEXTURED_COLOR_NO_CULL);
 		evt.registerPipeline(velrondevs.botania.client.core.helper.StarfieldPipeline.PIPELINE);
 		velrondevs.botania.client.render.world.SkyDrawHelper.registerPipelines(evt::registerPipeline);
 	}
