@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.7-1.21.1] 15/12/2026 15:40
+
+### Additions
+-
+
+### Fixes
+-
+
+### Changes
+- Marked Punchy! as incompatible: it causes jerky first-person animations with the activated Terra Shatterer and Gaia Shatterer.
+
+### Lineas de codigo cambiadas
++8 −0
+
 ## 🚀 [3.0.6-1.21.1] 13/12/2026 16:22
 
 ### Additions
