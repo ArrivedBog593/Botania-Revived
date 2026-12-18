@@ -359,14 +359,17 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				, runeBox, flowerBox, petalBox
 		);
 		tag(BlockTags.MINEABLE_WITH_AXE).add(
-				getModBlocks(b -> axe.contains(b)
+				getModBlocks(b -> (axe.contains(b)
 						|| b instanceof DrumBlock
 						|| b instanceof OpenCrateBlock
 						|| b instanceof PlatformBlock
 						|| b instanceof ManaSpreaderBlock
 						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains(LibBlockNames.LIVING_WOOD)
 						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains(LibBlockNames.DREAM_WOOD)
-						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains("shimmerwood")
+						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains("shimmerwood"))
+						// El esparcidor de alfsteel solo existe con Masterful Botany: va como entrada opcional (abajo),
+						// nunca como obligatoria, o el tag entero falla sin ese mod.
+						&& !BuiltInRegistries.BLOCK.getKey(b).getPath().equals(LibBlockNames.SPREADER_ALFSTEEL)
 				)
 		);
 		tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("botania", LibBlockNames.SPREADER_ALFSTEEL));
