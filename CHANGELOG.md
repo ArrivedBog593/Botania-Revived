@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.8-26.1.2] 17/12/2026 12:00
+
+### Additions
+-
+
+### Fixes
+- Fixed the Alfsteel Spreader being a required entry in the `minecraft:mineable/axe` tag, which broke the whole tag when Masterful Botany was not installed.
+
+### Changes
+- The Rune of Water recipe now accepts any fishing rod in the `c:tools/fishing_rod` tag instead of only the vanilla one (e.g. modded fishing rods).
+
+### Lineas de codigo cambiadas
++8 −5
+
 ## 🚀 [3.0.7-26.1.2] 15/12/2026 15:40
 
 ### Additions

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 
 import velrondevs.botania.common.crafting.RunicAltarRecipe;
 import velrondevs.botania.common.crafting.recipe.HeadRecipe;
@@ -42,7 +43,7 @@ public class RunicAltarProvider extends BotaniaRecipeProvider {
 		Ingredient manaDiamond = tag(BotaniaTags.Items.GEMS_MANA_DIAMOND);
 		Ingredient manaPowder = tag(BotaniaTags.Items.DUSTS_MANA);
 		Ingredient manaQuartz = Ingredient.of(BotaniaItems.manaQuartz);
-		rune(consumer, idFor("water"), new ItemStack(BotaniaItems.runeWater, 2), costTier1, manaPowder, manaSteel, Ingredient.of(Items.BONE_MEAL), Ingredient.of(Blocks.SUGAR_CANE), Ingredient.of(Items.FISHING_ROD));
+		rune(consumer, idFor("water"), new ItemStack(BotaniaItems.runeWater, 2), costTier1, manaPowder, manaSteel, Ingredient.of(Items.BONE_MEAL), Ingredient.of(Blocks.SUGAR_CANE), tag(Tags.Items.TOOLS_FISHING_ROD));
 		rune(consumer, idFor("fire"), new ItemStack(BotaniaItems.runeFire, 2), costTier1, manaPowder, manaSteel, Ingredient.of(Items.NETHER_BRICK), Ingredient.of(Items.GUNPOWDER), Ingredient.of(Items.COAL, Items.CHARCOAL));
 
 		Ingredient stone = Ingredient.of(Blocks.STONE);

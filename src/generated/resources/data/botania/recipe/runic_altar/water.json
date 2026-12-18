@@ -5,7 +5,7 @@
     "#botania:manasteel_ingots",
     "minecraft:bone_meal",
     "minecraft:sugar_cane",
-    "minecraft:fishing_rod"
+    "#c:tools/fishing_rod"
   ],
   "mana": 5200,
   "output": {
