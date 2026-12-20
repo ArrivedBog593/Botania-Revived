@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.9-1.21.1] 20/12/2026 16:34
+
+### Additions
+-
+
+### Fixes
+- Fixed the Luminizers (normal, detector, fork and toggle) being invisible when placed in the world (#29).
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++0 −1
+
 ## 🚀 [3.0.8-1.21.1] 17/12/2026 12:00
 
 ### Additions
