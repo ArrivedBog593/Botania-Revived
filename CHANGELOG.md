@@ -1,5 +1,21 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.9-26.1.2] 20/12/2026 16:34
+
+### Additions
+-
+
+### Fixes
+- Fixed the Luminizers (normal, detector, fork and toggle) being invisible when placed in the world (#29).
+- Fixed the Portal to Alfheim not showing its swirling texture (#30).
+- Fixed the Pylons not showing in the multiblock previews of the Lexica Botania (#31).
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++93 −2
+
 ## 🚀 [3.0.8-26.1.2] 17/12/2026 12:00
 
 ### Additions

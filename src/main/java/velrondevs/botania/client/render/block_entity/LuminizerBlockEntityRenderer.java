@@ -68,7 +68,6 @@ public class LuminizerBlockEntityRenderer extends BotaniaBlockEntityRenderer<Lum
 		ms.scale(scale, scale, scale);
 
 		ms.mulPose(mc.gameRenderer.getMainCamera().rotation());
-		ms.mulPose(VecHelper.rotateY(180.0F));
 
 		float off = 0.25F;
 		ms.translate(0F, off, 0F);

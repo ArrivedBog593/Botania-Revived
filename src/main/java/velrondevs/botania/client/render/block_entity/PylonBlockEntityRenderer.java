@@ -112,6 +112,19 @@ public class PylonBlockEntityRenderer extends BotaniaBlockEntityRenderer<PylonBl
 		ms.popPose();
 	}
 
+	/**
+	 * Draws a motionless pylon in block space, for previews that render a block state without a block entity.
+	 */
+	public void renderAsBlock(PylonBlock.Variant variant, PoseStack ms, SubmitNodeCollector collector, int light, int overlay) {
+		forceVariant = variant;
+		forceTransform = ItemDisplayContext.GUI;
+		ms.pushPose();
+		// the item form sits lower than the placed block (1.35 instead of 1.5)
+		ms.translate(0, 0.15, 0);
+		renderWithoutLevel(ms, collector, light, overlay);
+		ms.popPose();
+	}
+
 	public static class ItemRenderer extends TEISR {
 		public ItemRenderer(Block block) {
 			super(block);

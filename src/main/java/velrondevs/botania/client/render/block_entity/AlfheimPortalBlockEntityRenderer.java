@@ -66,7 +66,7 @@ public class AlfheimPortalBlockEntityRenderer extends BotaniaBlockEntityRenderer
 	}
 
 	public void renderIcon(PoseStack ms, MultiBufferSource buffers, TextureAtlasSprite icon, int x, int y, int width, int height, float alpha, int overlay) {
-		VertexConsumer buffer = buffers.getBuffer(Sheets.translucentItemSheet());
+		VertexConsumer buffer = buffers.getBuffer(Sheets.translucentBlockSheet());
 		Matrix4f model = ms.last().pose();
 		PoseStack.Pose normal = ms.last();
 		buffer.addVertex(model, x, y + height, 0).setColor(1, 1, 1, alpha).setUv(icon.getU0(), icon.getV1()).setOverlay(overlay).setLight(0xF000F0).setNormal(normal, 1, 0, 0);
