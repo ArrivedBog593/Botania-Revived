@@ -4056,6 +4056,7 @@ public final class BotaniaLanguageProvider implements DataProvider {
 		en("botania.subtitle.bellows", "Manatide Bellows hisses");
 		en("botania.subtitle.bifrostRod", "Rod of the Bifrost hums");
 		en("botania.subtitle.blackHoleTalismanConfigure", "Black Hole Talisman dings");
+		en("botania.subtitle.petalPouchConfigure", "Petal Pouch dings");
 		en("botania.subtitle.blackLotus", "Black Lotus dissolves");
 		en("botania.subtitle.dash", "Player dashes");
 		en("botania.subtitle.diceOfFate", "Dice of Fate clatter");
