@@ -71,6 +71,11 @@ public final class MagicSkyRenderer implements CustomSkyboxRenderer {
 		if (SkyblockSkyRenderer.isGogSky(level)) {
 			return false;
 		}
+		// The Overworld sky is Botania's own fancy skybox, which follows the client options (fancySkybox.enabled and
+		// fancySkybox.normalWorlds). Without this the module drew over it whenever those options were off.
+		if (level.dimension() == Level.OVERWORLD && !DIMENSION_SETTINGS.containsKey(level.dimension())) {
+			return false;
+		}
 		DimensionSettings settings = DIMENSION_SETTINGS.get(level.dimension());
 		SkyCondition condition = settings != null ? settings.condition() : defaultCondition;
 		return condition.shouldRender(level);
