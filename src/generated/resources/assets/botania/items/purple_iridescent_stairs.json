@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "botania:item/purple_iridescent_stairs",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -7785800
-      }
-    ]
+    "model": "botania:item/purple_iridescent_stairs"
   }
 }

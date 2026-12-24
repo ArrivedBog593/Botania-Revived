@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "botania:item/yellow_iridescent_slab",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -75715
-      }
-    ]
+    "model": "botania:item/yellow_iridescent_slab"
   }
 }

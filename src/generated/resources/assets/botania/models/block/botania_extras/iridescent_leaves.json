@@ -1,6 +1,6 @@
 {
   "parent": "botania:block/shapes/cube_all_tinted",
   "textures": {
-    "all": "botania:block/botania_extras/iridescent_leaves"
+    "all": "botania:block/botania_extras/black_iridescent_leaves"
   }
 }
