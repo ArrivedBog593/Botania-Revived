@@ -7,15 +7,14 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum BotaniaStorageTier {
-	MANASTEEL("manasteel", "Manasteel", "manacero", 280, 6, 0F, false, LibMisc.MOD_ID + ":manasteel_ingots", true, null),
-	ELEMENTIUM("elementium", "Elementium", "elementio", 380, 7, 0F, false, LibMisc.MOD_ID + ":elementium_ingots", true, null),
-	TERRASTEEL("terrasteel", "Terrasteel", "terracero", 480, 8, 1200F, true, LibMisc.MOD_ID + ":terrasteel_ingots", true, null),
-	GAIA("gaia", "Gaia", "Gaia", 595, 10, 1200F, true, LibMisc.MOD_ID + ":gaia_ingot", false, null),
-	ALFSTEEL("alfsteel", "Alfsteel", "alfsteel", 695, 10, 1200F, true, SophisticatedOptional.ALFSTEEL_INGOT, false, SophisticatedOptional.MASTERFUL_BOTANY);
+	MANASTEEL("manasteel", "Manasteel", 280, 6, 0F, false, LibMisc.MOD_ID + ":manasteel_ingots", true, null),
+	ELEMENTIUM("elementium", "Elementium", 380, 7, 0F, false, LibMisc.MOD_ID + ":elementium_ingots", true, null),
+	TERRASTEEL("terrasteel", "Terrasteel", 480, 8, 1200F, true, LibMisc.MOD_ID + ":terrasteel_ingots", true, null),
+	GAIA("gaia", "Gaia", 595, 10, 1200F, true, LibMisc.MOD_ID + ":gaia_ingot", false, null),
+	ALFSTEEL("alfsteel", "Alfsteel", 695, 10, 1200F, true, SophisticatedOptional.ALFSTEEL_INGOT, false, SophisticatedOptional.MASTERFUL_BOTANY);
 
 	private final String id;
 	private final String english;
-	private final String spanish;
 	private final int inventorySlots;
 	private final int upgradeSlots;
 	private final float explosionResistance;
@@ -24,11 +23,10 @@ public enum BotaniaStorageTier {
 	private final boolean ingotIsTag;
 	private final String requiredMod;
 
-	BotaniaStorageTier(String id, String english, String spanish, int inventorySlots, int upgradeSlots, float explosionResistance,
+	BotaniaStorageTier(String id, String english, int inventorySlots, int upgradeSlots, float explosionResistance,
 			boolean fireResistant, String ingot, boolean ingotIsTag, String requiredMod) {
 		this.id = id;
 		this.english = english;
-		this.spanish = spanish;
 		this.inventorySlots = inventorySlots;
 		this.upgradeSlots = upgradeSlots;
 		this.explosionResistance = explosionResistance;
@@ -48,10 +46,6 @@ public enum BotaniaStorageTier {
 
 	public String english() {
 		return english;
-	}
-
-	public String spanish() {
-		return spanish;
 	}
 
 	public int defaultInventorySlots() {
