@@ -96,8 +96,8 @@ Botania Revived includes a module framework: optional feature sets that live ins
 **GOG** (config key `modules.skybox`, disabled by default)
 
 *   The sky rendering (starfield, planets, rainbow arc, aurora rays and the custom sky) comes from Botania's own Garden of Glass skybox by **Vazkii** and the Botania team, so it remains under the Botania License. It is not original work of this port.
-*   What this port adds: the toggleable module (disabled by default), a flat void dimension (`botania:skybox`), the sky drawn in every dimension while the module is enabled, and a client change that hides the vanilla sun and moon while that sky is active. It uses Botania's own timer and helpers and the existing Botania sky textures, and it does not draw where Botania's own fancy skybox is already active.
-*   Behavior: when the module is enabled, the sky is drawn in every dimension, including the Nether and the End, except where Botania's own fancy skybox is already drawing. With the module disabled nothing is registered or rendered and the dimension does not exist.
+*   What this port adds: the toggleable module (disabled by default), a flat void dimension (`botania:skybox`), the sky drawn in every dimension except the Overworld while the module is enabled, and a client change that hides the vanilla sun and moon while that sky is active. It uses Botania's own timer and helpers and the existing Botania sky textures, and it does not draw where Botania's own fancy skybox is already active.
+*   Behavior: when the module is enabled, the sky is drawn in every dimension except the Overworld, including the Nether and the End. The Overworld sky belongs to Botania's own fancy skybox, which follows the client options `rendering.fancySkybox.enabled` and `rendering.fancySkybox.normalWorlds`. With the module disabled nothing is registered or rendered and the dimension does not exist.
 
 **Exploration** (config key `modules.exploration`, enabled by default)
 
