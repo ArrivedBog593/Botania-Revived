@@ -25,6 +25,7 @@ import velrondevs.botania.common.advancements.UseItemSuccessTrigger;
 import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.registry.BotaniaItems;
 import velrondevs.botania.registry.BotaniaSounds;
+import velrondevs.botania.xplat.XplatAbstractions;
 import vazkii.patchouli.api.PatchouliAPI;
 
 import java.util.List;
@@ -69,11 +70,7 @@ public class LexicaBotaniaItem extends Item implements ItemWithBannerPattern, Cu
 	}
 
 	public static Component getEdition() {
-		try {
-			return PatchouliAPI.get().getSubtitle(BuiltInRegistries.ITEM.getKey(BotaniaItems.lexicon));
-		} catch (IllegalArgumentException e) {
-			return Component.literal("");
-		}
+		return Component.translatable("botaniamisc.lexiconEdition", XplatAbstractions.INSTANCE.getBotaniaVersion());
 	}
 
 	public static Component getTitle(ItemStack stack) {
