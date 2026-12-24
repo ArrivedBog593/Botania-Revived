@@ -375,7 +375,7 @@ tasks.register('prepareCoremodDev', Copy) {
     rename { 'botania-tank-coremod-dev.jar' }
 }
 
-tasks.matching { it.name in ['runClient', 'runServer', 'runData', 'runGameTestServer'] }.configureEach {
+tasks.matching { it.name in ['runClient', 'runServer', 'runData', 'runClientData', 'runServerData', 'runGameTestServer'] }.configureEach {
     dependsOn tasks.named('prepareCoremodDev')
 }
 
