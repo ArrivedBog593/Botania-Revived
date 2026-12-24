@@ -113,10 +113,22 @@ public class BotaniaDatagen {
         
 		// Langs
 		generator.addProvider(client, new BotaniaLanguageProvider(output)); // Default (en_us)
+		generator.addProvider(client, new BotaniaLanguageProvider.DEDE(output)); // German
+		generator.addProvider(client, new BotaniaLanguageProvider.ENGB(output)); // British English
 		generator.addProvider(client, new BotaniaLanguageProvider.ESAR(output)); // Argentine Spanish
 		generator.addProvider(client, new BotaniaLanguageProvider.ESCL(output)); // Chilean Spanish
 		generator.addProvider(client, new BotaniaLanguageProvider.ESES(output)); // Spain Spanish
 		generator.addProvider(client, new BotaniaLanguageProvider.ESMX(output)); // Mexican Spanish
+		generator.addProvider(client, new BotaniaLanguageProvider.FRFR(output)); // French
+		generator.addProvider(client, new BotaniaLanguageProvider.JAJP(output)); // Japanese
+		generator.addProvider(client, new BotaniaLanguageProvider.KOKR(output)); // Korean
+		generator.addProvider(client, new BotaniaLanguageProvider.NLNL(output)); // Dutch
+		generator.addProvider(client, new BotaniaLanguageProvider.PTBR(output)); // Brazilian Portuguese
+		generator.addProvider(client, new BotaniaLanguageProvider.RURU(output)); // Russian
+		generator.addProvider(client, new BotaniaLanguageProvider.TRTR(output)); // Turkish
+		generator.addProvider(client, new BotaniaLanguageProvider.UKUA(output)); // Ukrainian
+		generator.addProvider(client, new BotaniaLanguageProvider.ZHCN(output)); // Chinese Simplified
+		generator.addProvider(client, new BotaniaLanguageProvider.ZHTW(output)); // Chinese Traditional
 
 		BotaniaModules.gatherData(evt, lookup);
 	}
