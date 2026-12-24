@@ -1310,6 +1310,7 @@ public final class BotaniaConfigSpec {
 		if (XplatAbstractions.INSTANCE.isPhysicalClient()) {
 			container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
 			BotaniaConfig.setClient(CLIENT);
+			velrondevs.botania.client.BotaniaConfigScreens.register(container);
 		}
 
 		var bus = container.getEventBus();
