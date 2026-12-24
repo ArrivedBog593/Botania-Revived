@@ -15,7 +15,6 @@ import velrondevs.botania.datagen.providers.integration.CuriosSlotProvider;
 import velrondevs.botania.datagen.providers.integration.PatchouliBookProvider;
 import velrondevs.botania.datagen.providers.integration.ThaumaturgeDataProvider;
 import velrondevs.botania.datagen.providers.lang.BotaniaLanguageProvider;
-import velrondevs.botania.datagen.providers.lang.BotaniaSpanishLanguage;
 import velrondevs.botania.datagen.providers.loot.BotaniaLootTableProvider;
 import velrondevs.botania.datagen.providers.models.BlockShapeModelProvider;
 import velrondevs.botania.datagen.providers.models.BlockstateProvider;
@@ -107,11 +106,15 @@ public class BotaniaDatagen {
 		evt.addProvider(new CustomItemModelProvider(output));
 		evt.addProvider(new BotaniaSoundDefinitionsProvider(output));
 		evt.addProvider(new BotaniaParticleDescriptionProvider(output));
-		evt.addProvider(new BotaniaLanguageProvider(output));
-		evt.addProvider(new BotaniaSpanishLanguage.ESES(output));
-		evt.addProvider(new BotaniaSpanishLanguage.ESMX(output));
 		evt.addProvider(new BotaniaAtlasProvider(output, evt.getLookupProvider(), LibMisc.MOD_ID));
 		evt.addProvider(new ThaumaturgeDataProvider(output, true));
+
+		// Langs
+		evt.addProvider(new BotaniaLanguageProvider(output)); // Default (en_us)
+		evt.addProvider(new BotaniaLanguageProvider.ESAR(output)); // Argentine Spanish
+		evt.addProvider(new BotaniaLanguageProvider.ESCL(output)); // Chilean Spanish
+		evt.addProvider(new BotaniaLanguageProvider.ESES(output)); // Spain Spanish
+		evt.addProvider(new BotaniaLanguageProvider.ESMX(output)); // Mexican Spanish
 
 		BotaniaModules.gatherData(evt, evt.getLookupProvider());
 	}
