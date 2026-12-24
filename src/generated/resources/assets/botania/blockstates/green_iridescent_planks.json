@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "botania:block/botania_extras/iridescent_planks"
+      "model": "botania:block/botania_extras/green_iridescent_planks"
     }
   }
 }

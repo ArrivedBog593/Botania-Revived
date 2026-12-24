@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "botania:block/botania_extras/iridescent_slab"
+      "model": "botania:block/botania_extras/lime_iridescent_slab"
     },
     "type=double": {
-      "model": "botania:block/botania_extras/iridescent_planks"
+      "model": "botania:block/botania_extras/lime_iridescent_planks"
     },
     "type=top": {
-      "model": "botania:block/botania_extras/iridescent_slab_top"
+      "model": "botania:block/botania_extras/lime_iridescent_slab_top"
     }
   }
 }

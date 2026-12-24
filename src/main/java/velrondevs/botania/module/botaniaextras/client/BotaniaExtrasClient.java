@@ -66,6 +66,7 @@ public final class BotaniaExtrasClient {
 		}
 	}
 
+	// Log, planks, slab and stairs of the iridescent woods have their own colored textures; only the leaves are tinted here.
 	private static void blockColors(RegisterColorHandlersEvent.Block e) {
 		for (DyeColor color : DyeColor.values()) {
 			int rgb = IridescentColors.rgb(color);
@@ -82,7 +83,7 @@ public final class BotaniaExtrasClient {
 			if (set.kind() == BotaniaExtrasWoods.Kind.IRIDESCENT) {
 				int rgb = IridescentColors.rgb(set.color());
 				e.register((state, level, pos, tint) -> tint == 0 ? rgb : -1,
-						set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
+						set.leaves());
 			}
 		}
 	}
@@ -98,7 +99,7 @@ public final class BotaniaExtrasClient {
 			if (set.kind() == BotaniaExtrasWoods.Kind.IRIDESCENT) {
 				int rgb = FastColor.ARGB32.opaque(IridescentColors.rgb(set.color()));
 				e.register((stack, tint) -> tint == 0 ? rgb : -1,
-						set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
+						set.leaves());
 			}
 		}
 		e.register((stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(rainbow()) : -1,

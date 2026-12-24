@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "botania:block/botania_extras/iridescent_log",
+      "model": "botania:block/botania_extras/pink_iridescent_log",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "botania:block/botania_extras/iridescent_log"
+      "model": "botania:block/botania_extras/pink_iridescent_log"
     },
     "axis=z": {
-      "model": "botania:block/botania_extras/iridescent_log",
+      "model": "botania:block/botania_extras/pink_iridescent_log",
       "x": 90
     }
   }

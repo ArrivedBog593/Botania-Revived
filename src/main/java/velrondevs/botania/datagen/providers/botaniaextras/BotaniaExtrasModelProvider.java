@@ -40,12 +40,6 @@ import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
 public class BotaniaExtrasModelProvider extends BlockstateProvider {
 	private static final String DIR = "botania_extras/";
 	private static final ModelTemplate CUBE_ALL_TINTED = new ModelTemplate(Optional.of(prefix("block/shapes/cube_all_tinted")), Optional.empty(), TextureSlot.ALL);
-	private static final ModelTemplate TINTED_COLUMN = new ModelTemplate(Optional.of(TintedShapes.COLUMN), Optional.empty(), TextureSlot.SIDE, TextureSlot.END);
-	private static final ModelTemplate TINTED_SLAB = new ModelTemplate(Optional.of(TintedShapes.SLAB), Optional.empty(), TextureSlot.SIDE, TextureSlot.BOTTOM, TextureSlot.TOP);
-	private static final ModelTemplate TINTED_SLAB_TOP = new ModelTemplate(Optional.of(TintedShapes.SLAB_TOP), Optional.empty(), TextureSlot.SIDE, TextureSlot.BOTTOM, TextureSlot.TOP);
-	private static final ModelTemplate TINTED_STAIRS = new ModelTemplate(Optional.of(TintedShapes.STAIRS), Optional.empty(), TextureSlot.SIDE, TextureSlot.BOTTOM, TextureSlot.TOP);
-	private static final ModelTemplate TINTED_STAIRS_INNER = new ModelTemplate(Optional.of(TintedShapes.STAIRS_INNER), Optional.empty(), TextureSlot.SIDE, TextureSlot.BOTTOM, TextureSlot.TOP);
-	private static final ModelTemplate TINTED_STAIRS_OUTER = new ModelTemplate(Optional.of(TintedShapes.STAIRS_OUTER), Optional.empty(), TextureSlot.SIDE, TextureSlot.BOTTOM, TextureSlot.TOP);
 	private static final TextureSlot LAYER1 = TextureSlotAccessor.make("layer1");
 	private static final ModelTemplate GENERATED_1 = new ModelTemplate(Optional.of(ResourceLocation.parse("item/generated")), Optional.empty(), TextureSlot.LAYER0, LAYER1);
 	private static final ModelTemplate HANDHELD_2 = new ModelTemplate(Optional.of(ResourceLocation.parse("item/handheld")), Optional.empty(), TextureSlot.LAYER0, LAYER1);
@@ -232,7 +226,6 @@ public class BotaniaExtrasModelProvider extends BlockstateProvider {
 	}
 
 	private void woods() {
-		TintedShapes.register(modelOutput);
 		for (BotaniaExtrasWoods.WoodSet set : BotaniaExtrasWoods.sets()) {
 			woodSet(set);
 		}
@@ -242,13 +235,15 @@ public class BotaniaExtrasModelProvider extends BlockstateProvider {
 	}
 
 	private void woodSet(BotaniaExtrasWoods.WoodSet set) {
-		boolean tinted = set.kind() == BotaniaExtrasWoods.Kind.IRIDESCENT;
-		woodModels(tinted ? "iridescent" : set.name(), tinted, set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
+		// The iridescent log, planks, slab and stairs have their own pre-colored textures per color (no tint), so other mods that
+		// copy wood types (Every Compat) read the real color from the texture. Only the leaves keep the shared tinted model.
+		boolean iridescent = set.kind() == BotaniaExtrasWoods.Kind.IRIDESCENT;
+		woodModels(set.name(), iridescent ? "iridescent" : set.name(), iridescent, set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
 	}
 
 	private void magicWoods() {
 		for (BotaniaExtrasMagicWoods.MagicSet set : BotaniaExtrasMagicWoods.sets()) {
-			woodModels(set.name(), false, set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
+			woodModels(set.name(), set.name(), false, set.log(), set.planks(), set.leaves(), set.slab(), set.stairs());
 			ResourceLocation saplingModel = ModelTemplates.CROSS.create(blockModel(set.sapling()), TextureMapping.cross(blockTex(set.name() + "_oak_sapling")), modelOutput);
 			singleVariantBlockState(set.sapling(), saplingModel);
 			flatItem(set.sapling(), blockTex(set.name() + "_oak_sapling"));
@@ -273,7 +268,7 @@ public class BotaniaExtrasModelProvider extends BlockstateProvider {
 			singleVariantBlockState(platform, model);
 			parentItem(platform, model);
 		}
-		ResourceLocation tinted = sharedModel("iridescent_planks");
+		ResourceLocation tinted = CUBE_ALL_TINTED.create(sharedModel("iridescent_planks"), TextureMapping.cube(blockTex("iridescent_planks")), modelOutput);
 		ResourceLocation bifrost = sharedModel("bifrost_planks");
 		blockstates.add(MultiVariantGenerator.multiVariant(BotaniaExtrasBlocks.dendricSuffuser).with(
 				PropertyDispatch.property(DendricSuffuserBlock.COLOR).generate(index -> Variant.variant()
@@ -283,21 +278,21 @@ public class BotaniaExtrasModelProvider extends BlockstateProvider {
 		parentItem(BotaniaExtrasBlocks.sonicAmplifier, amplifier);
 	}
 
-	private void woodModels(String base, boolean tinted, Block log, Block planks, Block leaves, Block slab, Block stairs) {
+	private void woodModels(String base, String leavesBase, boolean leavesTinted, Block log, Block planks, Block leaves, Block slab, Block stairs) {
 		ResourceLocation side = blockTex(base + "_log_side");
 		ResourceLocation end = blockTex(base + "_log_top");
 		ResourceLocation planksTex = blockTex(base + "_planks");
-		ResourceLocation leavesTex = blockTex(base + "_leaves");
+		ResourceLocation leavesTex = blockTex(leavesBase + "_leaves");
 
-		ResourceLocation logModel = (tinted ? TINTED_COLUMN : ModelTemplates.CUBE_COLUMN).create(sharedModel(base + "_log"), TextureMapping.column(side, end), modelOutput);
-		ResourceLocation planksModel = (tinted ? CUBE_ALL_TINTED : ModelTemplates.CUBE_ALL).create(sharedModel(base + "_planks"), TextureMapping.cube(planksTex), modelOutput);
-		ResourceLocation leavesModel = (tinted ? CUBE_ALL_TINTED : ModelTemplates.CUBE_ALL).create(sharedModel(base + "_leaves"), TextureMapping.cube(leavesTex), modelOutput);
+		ResourceLocation logModel = ModelTemplates.CUBE_COLUMN.create(sharedModel(base + "_log"), TextureMapping.column(side, end), modelOutput);
+		ResourceLocation planksModel = ModelTemplates.CUBE_ALL.create(sharedModel(base + "_planks"), TextureMapping.cube(planksTex), modelOutput);
+		ResourceLocation leavesModel = (leavesTinted ? CUBE_ALL_TINTED : ModelTemplates.CUBE_ALL).create(sharedModel(leavesBase + "_leaves"), TextureMapping.cube(leavesTex), modelOutput);
 		TextureMapping planksMapping = new TextureMapping().put(TextureSlot.SIDE, planksTex).put(TextureSlot.BOTTOM, planksTex).put(TextureSlot.TOP, planksTex);
-		ResourceLocation slabModel = (tinted ? TINTED_SLAB : ModelTemplates.SLAB_BOTTOM).create(sharedModel(base + "_slab"), planksMapping, modelOutput);
-		ResourceLocation slabTopModel = (tinted ? TINTED_SLAB_TOP : ModelTemplates.SLAB_TOP).create(sharedModel(base + "_slab_top"), planksMapping, modelOutput);
-		ResourceLocation stairsModel = (tinted ? TINTED_STAIRS : ModelTemplates.STAIRS_STRAIGHT).create(sharedModel(base + "_stairs"), planksMapping, modelOutput);
-		ResourceLocation stairsInner = (tinted ? TINTED_STAIRS_INNER : ModelTemplates.STAIRS_INNER).create(sharedModel(base + "_stairs_inner"), planksMapping, modelOutput);
-		ResourceLocation stairsOuter = (tinted ? TINTED_STAIRS_OUTER : ModelTemplates.STAIRS_OUTER).create(sharedModel(base + "_stairs_outer"), planksMapping, modelOutput);
+		ResourceLocation slabModel = ModelTemplates.SLAB_BOTTOM.create(sharedModel(base + "_slab"), planksMapping, modelOutput);
+		ResourceLocation slabTopModel = ModelTemplates.SLAB_TOP.create(sharedModel(base + "_slab_top"), planksMapping, modelOutput);
+		ResourceLocation stairsModel = ModelTemplates.STAIRS_STRAIGHT.create(sharedModel(base + "_stairs"), planksMapping, modelOutput);
+		ResourceLocation stairsInner = ModelTemplates.STAIRS_INNER.create(sharedModel(base + "_stairs_inner"), planksMapping, modelOutput);
+		ResourceLocation stairsOuter = ModelTemplates.STAIRS_OUTER.create(sharedModel(base + "_stairs_outer"), planksMapping, modelOutput);
 
 		blockstates.add(BlockModelGeneratorsAccessor.createAxisAlignedPillarBlock(log, logModel));
 		singleVariantBlockState(planks, planksModel);
