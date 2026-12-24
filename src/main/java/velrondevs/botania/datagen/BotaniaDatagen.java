@@ -19,7 +19,6 @@ import velrondevs.botania.datagen.providers.integration.PatchouliBookProvider;
 import velrondevs.botania.datagen.providers.integration.QuarkAttributeTooltipProvider;
 import velrondevs.botania.datagen.providers.integration.ThaumaturgeDataProvider;
 import velrondevs.botania.datagen.providers.lang.BotaniaLanguageProvider;
-import velrondevs.botania.datagen.providers.lang.BotaniaSpanishLanguage;
 import velrondevs.botania.datagen.providers.loot.BotaniaLootTableProvider;
 import velrondevs.botania.datagen.providers.models.BlockShapeModelProvider;
 import velrondevs.botania.datagen.providers.models.BlockstateProvider;
@@ -110,10 +109,14 @@ public class BotaniaDatagen {
 		generator.addProvider(client, new BotaniaSoundDefinitionsProvider(output, fileHelper));
 		generator.addProvider(client, new BotaniaParticleDescriptionProvider(output, fileHelper));
 		generator.addProvider(client, new QuarkAttributeTooltipProvider(output));
-		generator.addProvider(client, new BotaniaLanguageProvider(output));
-		generator.addProvider(client, new BotaniaSpanishLanguage.ESES(output));
-		generator.addProvider(client, new BotaniaSpanishLanguage.ESMX(output));
 		generator.addProvider(client, new BotaniaAtlasProvider(output, evt.getLookupProvider(), "botania", disabledHelper));
+        
+		// Langs
+		generator.addProvider(client, new BotaniaLanguageProvider(output)); // Default (en_us)
+		generator.addProvider(client, new BotaniaLanguageProvider.ESAR(output)); // Argentine Spanish
+		generator.addProvider(client, new BotaniaLanguageProvider.ESCL(output)); // Chilean Spanish
+		generator.addProvider(client, new BotaniaLanguageProvider.ESES(output)); // Spain Spanish
+		generator.addProvider(client, new BotaniaLanguageProvider.ESMX(output)); // Mexican Spanish
 
 		BotaniaModules.gatherData(evt, lookup);
 	}
