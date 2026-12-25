@@ -50,6 +50,13 @@ public abstract class OrderedLanguageProvider implements DataProvider {
 		}
 	}
 
+	/** Changes the text of an entry that was already added, which stays in its place. */
+	protected final void replace(String key, String value) {
+		if (entries.replace(key, value) == null) {
+			throw new IllegalStateException("No language key " + key + " to replace in " + locale);
+		}
+	}
+
 	/** Leaves a blank line before the next entry. */
 	protected final void gap() {
 		gap = !entries.isEmpty();
